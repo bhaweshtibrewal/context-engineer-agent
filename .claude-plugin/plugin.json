@@ -1,0 +1,35 @@
+{
+  "name": "context-engineer-agent",
+  "description": "Acts as a context engineer for teams of AI agents. Cuts long specs, plans and instruction files (CLAUDE.md, AGENTS.md) into small task cards that quote the source verbatim, proves with a script that no line was lost, measures tokens per task before and after and proposes split plans for always-loaded files that keep every word. Use when CLAUDE.md is too long, a prompt is too big for the context window, several agents read the same long spec whole or you need to split a spec into task cards. Also use to design where each fact lives and which layer wins, or to trim the tool servers loaded at start.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "homepage": "https://github.com/bhaweshtibrewal/context-engineer-agent",
+  "repository": "https://github.com/bhaweshtibrewal/context-engineer-agent",
+  "license": "Apache-2.0",
+  "keywords": [
+    "ai-ops",
+    "agent skill",
+    "xtarvrse",
+    "context engineering",
+    "context window",
+    "prompt engineering",
+    "claude md",
+    "llm context",
+    "task cards",
+    "agent instructions",
+    "token optimization",
+    "documentation",
+    "llm",
+    "ai agent",
+    "ai agents",
+    "agent skills",
+    "claude code",
+    "claude code skill",
+    "claude code plugin",
+    "claude skills",
+    "agents md",
+    "open source"
+  ]
+}

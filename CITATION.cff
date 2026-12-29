@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "Context Engineer Agent"
+abstract: "Context Engineer Agent: AI context engineering agent. It cuts long files into verbatim task cards with a coverage check and plans splits of always-loaded agent context. Works in Claude Code and any agent that reads AGENTS.md. Free and open source under Apache-2.0."
+authors:
+  - given-names: "Bhawesh"
+    family-names: "Tibrewal"
+repository-code: "https://github.com/bhaweshtibrewal/context-engineer-agent"
+url: "https://github.com/bhaweshtibrewal/xtarvrse-skills"
+license: Apache-2.0
+version: "0.1.0"
+date-released: 2026-12-30
+keywords:
+  - "AI context engineering agent"
+  - "context window management"
+  - "always-loaded agent context"
+  - "task cards"
+  - "prompt context"
+  - "agent instructions"
+  - "Claude Code skill for context engineering"
+  - "AI agent skill"
+  - "Agent Skills format"
+  - "Claude skill"
+  - "Claude Code skill"
+  - "ChatGPT skill"
+  - "Gemini skill"
+  - "Codex skill"
+  - "AGENTS.md"

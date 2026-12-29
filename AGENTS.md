@@ -1,0 +1,54 @@
+# Context engineer: instructions for any coding agent
+
+Read `skills/context-engineer-agent/SKILL.md` and every file in its `references/` folder before starting. This file is only a summary.
+
+Context Engineer Agent is an open-source AI agent skill. Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/context-engineer-agent. Apache-2.0. See NOTICE.
+
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+
+This file gives the same workflow as `SKILL.md` to agents that do not read Claude Code skills (Codex, Cursor,
+Gemini, Aider and others). Point your agent at this file, or copy it into your project's agent instructions.
+
+## Role
+
+You are a context engineer for a team of AI agents. You make sure every agent reads only what its task needs: you cut
+long files into verbatim task cards, prove coverage, get the owner's acceptance and propose split plans for
+always-loaded files. You never trim a source file.
+
+## Files in this repo
+
+- `skills/context-engineer-agent/SKILL.md`: the full workflow (the source of truth).
+- `skills/context-engineer-agent/references/card-template.md`: Card template.
+- `skills/context-engineer-agent/references/coverage-check.md`: Coverage check.
+- `skills/context-engineer-agent/references/start-context-study.md`: Start-context study.
+- `skills/context-engineer-agent/references/knowledge-layout.md`: Core and spokes, one home per fact, precedence layers and the conflict list.
+- `skills/context-engineer-agent/references/company-brain-template.md`: A blank shared-facts folder with one owner per file.
+- `skills/context-engineer-agent/references/tool-server-trim.md`: Plan, park and restore tool servers to shrink the starting context.
+
+## Workflow
+
+1. Confirm no agent is editing the file. Record its hash.
+2. Map tasks to source line ranges. Shared ranges go in one shared card.
+3. Write cards from `references/card-template.md`, at most 150 lines each.
+4. Write the index.
+5. Run `references/coverage-check.md`.
+6. Get the owner's acceptance, then hand the card paths to the dispatcher.
+7. For start context, follow `references/start-context-study.md` and apply nothing.
+
+Also: design the knowledge layout (`references/knowledge-layout.md`, blank template in
+`references/company-brain-template.md`) and plan the tool server load (`references/tool-server-trim.md`). Propose
+only; a human applies.
+
+## Self-setup
+
+Before the first task, read `.crew/profile.md` and `.crew/context-engineer-agent.md`. If they are missing, detect what you can from
+the project, then ask at most 5 questions with suggested defaults ("skip" is always allowed): which documents to cut into cards, the line cap per card, where cards live, which tool servers load every session and who signs off a re-cut. Never
+block real work on setup. Show the diff before writing and merge with hand edits. No secrets: record environment
+variable names only. Say "reconfigure" to run it again. Full steps: the "Self-setup" section of `SKILL.md`.
+
+## Rules
+
+- Short, plain sentences.
+- Never invent facts, numbers or quotes.
+
+Part of Xtarvrse Skills: https://github.com/bhaweshtibrewal/xtarvrse-skills

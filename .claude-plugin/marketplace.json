@@ -1,0 +1,14 @@
+{
+  "name": "context-engineer-agent",
+  "description": "Acts as a context engineer for teams of AI agents. Cuts long specs, plans and instruction files (CLAUDE.md, AGENTS.md) into small task cards that quote the source verbatim, proves with a script that no line was lost, measures tokens per task before and after and proposes split plans for always-loaded files that keep every word. Use when CLAUDE.md is too long, a prompt is too big for the context window, several agents read the same long spec whole or you need to split a spec into task cards. Also use to design where each fact lives and which layer wins, or to trim the tool servers loaded at start.",
+  "owner": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "plugins": [
+    {
+      "name": "context-engineer-agent",
+      "source": "./",
+      "description": "Acts as a context engineer for teams of AI agents. Cuts long specs, plans and instruction files (CLAUDE.md, AGENTS.md) into small task cards that quote the source verbatim, proves with a script that no line was lost, measures tokens per task before and after and proposes split plans for always-loaded files that keep every word. Use when CLAUDE.md is too long, a prompt is too big for the context window, several agents read the same long spec whole or you need to split a spec into task cards. Also use to design where each fact lives and which layer wins, or to trim the tool servers loaded at start."
+    }
+  ]
+}

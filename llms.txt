@@ -1,0 +1,41 @@
+# Context Engineer Agent
+
+> Context Engineer Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It cuts long specs, plans and instruction files (CLAUDE.md, AGENTS.md) into small task cards that quote the source verbatim, proves with a script that no line was lost, measures tokens per task before and after and. Free under Apache-2.0.
+
+Context Engineer Agent is part of Xtarvrse Skills (https://github.com/bhaweshtibrewal/xtarvrse-skills).
+Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/context-engineer-agent. Apache-2.0. See NOTICE.
+Made by Bhawesh Tibrewal (https://github.com/bhaweshtibrewal). Help: https://www.linkedin.com/in/bhaweshtibrewal
+Licence: Apache-2.0. Version: 0.1.0. The skill file is the source of truth for the workflow.
+
+## Use it with
+
+- Claude Code, the Claude apps and the Claude API: load `skills/context-engineer-agent/SKILL.md` (Agent Skills format)
+- ChatGPT (Business, Enterprise, Healthcare and Edu) and the Gemini app: upload the skill folder as a skill
+- Codex, Antigravity, Gemini CLI, Cursor (now Grok Build), GitHub Copilot, Devin Desktop, OpenCode and goose: copy the folder into `.agents/skills/`
+- Any other agent: follow `AGENTS.md`
+
+## Docs
+
+- [README](https://github.com/bhaweshtibrewal/context-engineer-agent/blob/main/README.md): what it does, example prompts, FAQ and every install route
+- [SKILL.md](https://github.com/bhaweshtibrewal/context-engineer-agent/blob/main/skills/context-engineer-agent/SKILL.md): the full workflow in Agent Skills format
+- [AGENTS.md](https://github.com/bhaweshtibrewal/context-engineer-agent/blob/main/AGENTS.md): the same workflow as plain instructions for agents that do not load skills
+- [card-template.md](https://github.com/bhaweshtibrewal/context-engineer-agent/blob/main/skills/context-engineer-agent/references/card-template.md): reference the skill loads on demand
+- [coverage-check.md](https://github.com/bhaweshtibrewal/context-engineer-agent/blob/main/skills/context-engineer-agent/references/coverage-check.md): reference the skill loads on demand
+- [start-context-study.md](https://github.com/bhaweshtibrewal/context-engineer-agent/blob/main/skills/context-engineer-agent/references/start-context-study.md): reference the skill loads on demand
+- [worked-example.md](https://github.com/bhaweshtibrewal/context-engineer-agent/blob/main/skills/context-engineer-agent/references/worked-example.md): reference the skill loads on demand
+- [knowledge-layout.md](https://github.com/bhaweshtibrewal/context-engineer-agent/blob/main/skills/context-engineer-agent/references/knowledge-layout.md): reference the skill loads on demand
+- [company-brain-template.md](https://github.com/bhaweshtibrewal/context-engineer-agent/blob/main/skills/context-engineer-agent/references/company-brain-template.md): reference the skill loads on demand
+- [tool-server-trim.md](https://github.com/bhaweshtibrewal/context-engineer-agent/blob/main/skills/context-engineer-agent/references/tool-server-trim.md): reference the skill loads on demand
+- [coverage_check.py](https://github.com/bhaweshtibrewal/context-engineer-agent/blob/main/skills/context-engineer-agent/scripts/coverage_check.py): standard-library script the workflow runs
+- [cut_cards.py](https://github.com/bhaweshtibrewal/context-engineer-agent/blob/main/skills/context-engineer-agent/scripts/cut_cards.py): standard-library script the workflow runs
+
+## Install
+
+- Skills installer: `npx skills add bhaweshtibrewal/context-engineer-agent`
+- Claude Code: `/plugin marketplace add bhaweshtibrewal/context-engineer-agent` then `/plugin install context-engineer-agent@context-engineer-agent`
+
+## Optional
+
+- [CHANGELOG](https://github.com/bhaweshtibrewal/context-engineer-agent/blob/main/CHANGELOG.md): release notes
+- [LICENSE](https://github.com/bhaweshtibrewal/context-engineer-agent/blob/main/LICENSE): Apache License 2.0
+- [CITATION.cff](https://github.com/bhaweshtibrewal/context-engineer-agent/blob/main/CITATION.cff): how to cite this repo
