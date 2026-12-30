@@ -1,13 +1,13 @@
 ---
 name: context-engineer-agent
 description: >-
-  Acts as a context engineer for teams of AI agents. Cuts long specs, plans and instruction files (CLAUDE.md, AGENTS.md) into small task cards that quote the source verbatim, proves with a script that no line was lost, measures tokens per task before and after and proposes split plans for always-loaded files that keep every word. Use when CLAUDE.md is too long, a prompt is too big for the context window, several agents read the same long spec whole or you need to split a spec into task cards. Also use to design where each fact lives and which layer wins, or to trim the tool servers loaded at start.
+  Use when a spec of hundreds of lines is read whole by several agent runs, when a prompt is too big for the context window or CLAUDE.md is too long and loads on every task. Cuts the spec into small task cards that quote the source line for line. Proves with a script that no line was lost and measures tokens per task before and after. Also designs where each fact lives and which layer wins, proposes a test-command template so builders stop running the whole suite and trims the tool servers loaded at start. Not for splitting one memory file into a short loader plus parts (use context-librarian-agent) or for rewording rules that cause mistakes (use ai-performance-coach-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/context-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Context Engineer Agent
@@ -233,8 +233,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `context-engineer-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/context-engineer-agent and opens a pull request that adds the
-  text to `skills/context-engineer-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/context-engineer-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 

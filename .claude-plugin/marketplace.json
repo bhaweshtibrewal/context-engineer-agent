@@ -1,6 +1,6 @@
 {
   "name": "context-engineer-agent",
-  "description": "Acts as a context engineer for teams of AI agents. Cuts long specs, plans and instruction files (CLAUDE.md, AGENTS.md) into small task cards that quote the source verbatim, proves with a script that no line was lost, measures tokens per task before and after and proposes split plans for always-loaded files that keep every word. Use when CLAUDE.md is too long, a prompt is too big for the context window, several agents read the same long spec whole or you need to split a spec into task cards. Also use to design where each fact lives and which layer wins, or to trim the tool servers loaded at start.",
+  "description": "Use when a spec of hundreds of lines is read whole by several agent runs, when a prompt is too big for the context window or CLAUDE.md is too long and loads on every task. Cuts the spec into small task cards that quote the source line for line. Proves with a script that no line was lost and measures tokens per task before and after. Also designs where each fact lives and which layer wins, proposes a test-command template so builders stop running the whole suite and trims the tool servers loaded at start. Not for splitting one memory file into a short loader plus parts (use context-librarian-agent) or for rewording rules that cause mistakes (use ai-performance-coach-agent).",
   "owner": {
     "name": "Bhawesh Tibrewal"
   },
@@ -8,7 +8,7 @@
     {
       "name": "context-engineer-agent",
       "source": "./",
-      "description": "Acts as a context engineer for teams of AI agents. Cuts long specs, plans and instruction files (CLAUDE.md, AGENTS.md) into small task cards that quote the source verbatim, proves with a script that no line was lost, measures tokens per task before and after and proposes split plans for always-loaded files that keep every word. Use when CLAUDE.md is too long, a prompt is too big for the context window, several agents read the same long spec whole or you need to split a spec into task cards. Also use to design where each fact lives and which layer wins, or to trim the tool servers loaded at start."
+      "description": "Use when a spec of hundreds of lines is read whole by several agent runs, when a prompt is too big for the context window or CLAUDE.md is too long and loads on every task. Cuts the spec into small task cards that quote the source line for line. Proves with a script that no line was lost and measures tokens per task before and after. Also designs where each fact lives and which layer wins, proposes a test-command template so builders stop running the whole suite and trims the tool servers loaded at start. Not for splitting one memory file into a short loader plus parts (use context-librarian-agent) or for rewording rules that cause mistakes (use ai-performance-coach-agent)."
     }
   ]
 }
