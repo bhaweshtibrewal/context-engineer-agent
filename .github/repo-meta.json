@@ -1,5 +1,5 @@
 {
-  "description": "Context Engineer Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It cuts long specs, plans and instruction files (CLAUDE.md, AGENTS.md) into small task cards that quote the source verbatim, proves with a script that no line was lost, measures tokens per task before and after and. Free under Apache-2.0.",
+  "description": "Context Engineer Agent: a free, open-source AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It cuts long specs, plans and instruction files (CLAUDE.md, AGENTS.md) into small task cards that quote the source verbatim, proves with a script that no line was lost. Apache-2.0.",
   "homepage": "https://github.com/bhaweshtibrewal/xtarvrse-skills",
   "topics": [
     "context-engineering",
@@ -14,7 +14,7 @@
     "agent-skills",
     "claude-skills",
     "claude-code-skill",
-    "agents-md",
+    "open-source",
     "codex-skills",
     "chatgpt-skills",
     "gemini-skills",
