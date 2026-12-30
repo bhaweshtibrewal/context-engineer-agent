@@ -1,7 +1,7 @@
 {
   "name": "context-engineer-agent",
   "description": "Use when a spec of hundreds of lines is read whole by several agent runs, when a prompt is too big for the context window or CLAUDE.md is too long and loads on every task. Cuts the spec into small task cards that quote the source line for line. Proves with a script that no line was lost and measures tokens per task before and after. Also designs where each fact lives and which layer wins, proposes a test-command template so builders stop running the whole suite and trims the tool servers loaded at start. Not for splitting one memory file into a short loader plus parts (use context-librarian-agent) or for rewording rules that cause mistakes (use ai-performance-coach-agent).",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
