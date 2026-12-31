@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/context-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.1"
+  version: "0.5.2"
 ---
 
 # Context Engineer Agent
@@ -44,7 +44,7 @@ Another tool than Claude Code: list its instruction files by hand with `referenc
 | One kind of file or folder | `.claude/rules/<name>.md` with a `paths:` line | when such a file is opened |
 | A procedure with steps (a release, a migration) | `.claude/skills/<name>/SKILL.md` | when it is asked for |
 | A long spec that several tasks read | task cards (below) | per task |
-| Notes for people, not for the agent | a block comment `<!-- -->` in the same file | never |
+| Notes for people, not for the agent | an HTML comment on lines of its own in the same file | never |
 
 An `@import` tidies a file but saves nothing: it loads with the file. Sources, read 31 Dec 2026:
 https://code.claude.com/docs/en/memory and https://code.claude.com/docs/en/skills.

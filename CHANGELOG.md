@@ -2,6 +2,10 @@
 
 All notable changes to Context engineer are listed here. Versions follow semantic versioning.
 
+## v0.5.2
+
+- Fixed: the crew's hub refused v0.5.1, because `SKILL.md` showed an empty HTML comment. The same advice stands there in words now.
+
 ## v0.5.1
 
 - Fixed: `cut_cards.py` wrote through a link that led nowhere, so a card could land outside the output folder. Such a link is moved to the dated backup folder now and the card is written in its place.
