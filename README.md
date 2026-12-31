@@ -2,12 +2,12 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Context Engineer Agent: Cut long files into verbatim task cards and split agent context. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Context Engineer Agent: See what your coding agent loads before you type a word and what to move out. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Context Engineer Agent: AI agent skill for Claude, ChatGPT and Gemini
 
-<h3>Give each agent only its slice of a long spec, quoted word for word.</h3>
+<h3>See what your coding agent loads before you type a word and what to move out.</h3>
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
@@ -15,7 +15,7 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
-<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of cut_cards.py and coverage_check.py: a card set that forgot one section is caught, then a full set passes." width="100%"></picture></p>
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="A captured run of start_context.py on an invented project: about 4,500 tokens load before the first word, 4,011 of them from one CLAUDE.md marked move." width="100%"></picture></p>
 
 </div>
 
@@ -23,27 +23,35 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 ## What it does
 
-<h3>Every card is a verbatim quote</h3>
+<h3>Faults nobody sees while working</h3>
 
-<img align="right" src="assets/row-1.svg" alt="Every card is a verbatim quote: quoted from the worked example" width="470">
+<img align="right" src="assets/row-1.svg" alt="Faults nobody sees while working: quoted from the worked example" width="470">
 
-Each card marks the source lines it holds, so an agent reads the exact words and never a summary.
-
-<br clear="all">
-
-<h3>You choose the ranges</h3>
-
-<img align="right" src="assets/row-2.svg" alt="You choose the ranges: a captured run" width="470">
-
-Each card is a named list of line ranges. A shared card sorts first, so everyone reads the common rules first.
+It finds imports that point nowhere, files that never load and lines you pay for twice.
 
 <br clear="all">
 
-<h3>It passes only when nothing is missing</h3>
+<h3>One section to move first</h3>
 
-<img align="right" src="assets/row-3.svg" alt="It passes only when nothing is missing: a captured run" width="470">
+<img align="right" src="assets/row-2.svg" alt="One section to move first: quoted from the worked example" width="470">
 
-Every non-blank source line must sit in a card and no card may be over the line cap.
+It names the section, the new file and when that file loads. The words stay the same.
+
+<br clear="all">
+
+<h3>A long spec, cut into cards</h3>
+
+<img align="right" src="assets/row-3.svg" alt="A long spec, cut into cards: a captured run" width="470">
+
+Each card is a named list of line ranges with the exact words of the spec.
+
+<br clear="all">
+
+<h3>No line gets lost</h3>
+
+<img align="right" src="assets/row-4.svg" alt="No line gets lost: a captured run" width="470">
+
+A card set that forgot a section is caught, with the lines that are missing.
 
 <br clear="all">
 
@@ -73,19 +81,14 @@ wrapped. To repeat them:
 
 ```bash
 git clone https://github.com/bhaweshtibrewal/context-engineer-agent
-cd context-engineer-agent/examples
+cd context-engineer-agent/examples/start/acme
+python3 ../../../skills/context-engineer-agent/scripts/start_context.py --home ../settings | head -11
+cd "$(git rev-parse --show-toplevel)/examples"
 python3 ../skills/context-engineer-agent/scripts/cut_cards.py SPEC.md ranges-short.txt cards-short
 python3 ../skills/context-engineer-agent/scripts/coverage_check.py SPEC.md cards-short
-python3 ../skills/context-engineer-agent/scripts/cut_cards.py SPEC.md ranges.txt cards
-python3 ../skills/context-engineer-agent/scripts/coverage_check.py SPEC.md cards
 ```
 
 </details>
-
-## What the script does not do
-
-`start_context.py` follows Claude Code's own loading rules, reads only and changes nothing. It cannot see built-in instructions,
-plugins or servers connected on the web: `/context` shows the real total. Tokens are estimated at 4 characters each.
 
 ## Quick install
 
@@ -163,6 +166,16 @@ Move the database section out of CLAUDE.md word for word and show both totals.
 Cut cards for docs/billing-spec.md. Three tasks need different parts of it.
 Two files say different things about refunds. Find every such pair and ask me.
 ```
+
+</details>
+
+<details>
+<summary><b>What it does not do</b></summary>
+
+## What the script does not do
+
+`start_context.py` follows Claude Code's own loading rules, reads only and changes nothing. It cannot see built-in instructions,
+plugins or servers connected on the web: `/context` shows the real total. Tokens are estimated at 4 characters each.
 
 </details>
 
