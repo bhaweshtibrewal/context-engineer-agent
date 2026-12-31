@@ -79,3 +79,18 @@ def test_index_lists_every_card():
     cut.cut(src, "# comment\n00-shared: 1-2, 9-10\n01-auth: 3-8\n", d / "cards")
     index = (d / "cards" / "README.md").read_text()
     assert "| 00-shared.md | <task> | 1-2, 9-10 |" in index and "01-auth.md" in index
+
+
+# Independent review of 2026-12-31.
+def test_a_link_with_the_name_of_a_card_is_not_written_through():
+    d, src, _ = setup()
+    (d / "cards").mkdir()
+    (d / "real.md").write_text("mine\n", encoding="utf-8")
+    (d / "cards" / "00-shared.md").symlink_to(d / "outside.md")
+    (d / "cards" / "01-auth.md").symlink_to(d / "real.md")
+    notes = []
+    cut.cut(src, "00-shared: 1-3\n01-auth: 4-10\n", d / "cards", notes=notes)
+    assert not (d / "outside.md").exists() and (d / "real.md").read_text(encoding="utf-8") == "mine\n"
+    for name in ("00-shared.md", "01-auth.md"):
+        assert not (d / "cards" / name).is_symlink() and "Rule" in (d / "cards" / name).read_text(encoding="utf-8")
+    assert notes and "moved 2 earlier files" in notes[0], notes

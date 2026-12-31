@@ -2,6 +2,10 @@
 
 All notable changes to Context engineer are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+- Fixed: `cut_cards.py` wrote through a link that led nowhere, so a card could land outside the output folder. Such a link is moved to the dated backup folder now and the card is written in its place.
+
 ## v0.5.0
 
 - New: `scripts/start_context.py` lists what Claude Code loads before you type, by size, with keep, move or fix for each. It finds

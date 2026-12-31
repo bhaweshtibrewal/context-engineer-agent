@@ -50,10 +50,11 @@ def parse_ranges(text):
 
 
 def put(out, name, text, backup):
-    """Write a file. A different file with that name is moved to the backup folder first, never overwritten."""
+    """Write a file. A different file with that name is moved to the backup folder first, never overwritten. A link that leads
+    nowhere is moved too, or the card would land where it points."""
     p = out / name
-    if p.exists():
-        if p.read_bytes() == text.encode("utf-8"):
+    if p.exists() or p.is_symlink():
+        if p.exists() and p.read_bytes() == text.encode("utf-8"):
             return False
         backup.mkdir(parents=True, exist_ok=True)
         p.replace(backup / name)
