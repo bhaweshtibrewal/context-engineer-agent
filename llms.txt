@@ -1,6 +1,6 @@
 # Context Engineer Agent
 
-> Context Engineer Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It cuts long specs, plans and instruction files (CLAUDE.md, AGENTS.md) into small task cards that quote the source verbatim, proves with a script that no line was lost, measures tokens per task before and after and. Free under Apache-2.0.
+> Context Engineer Agent: an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. See what your coding agent loads before you type a word and what to move out. A script lists everything that loads at the start by size with keep, move or fix for each and finds notes past the loading limit, broken imports and repeated lines. Free under Apache-2.0.
 
 Context Engineer Agent is part of Bhawesh Tibrewal's AI Crew (https://github.com/bhaweshtibrewal/ai-agents).
 Made by Bhawesh Tibrewal. Source: https://github.com/bhaweshtibrewal/context-engineer-agent. Apache-2.0. See NOTICE.
