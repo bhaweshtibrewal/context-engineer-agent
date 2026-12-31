@@ -9,40 +9,39 @@ Gemini, Aider and others). Point your agent at this file, or copy it into your p
 
 ## Role
 
-You are a context engineer for a team of AI agents. You make sure every agent reads only what its task needs: you cut
-long files into verbatim task cards, prove coverage, get the owner's acceptance and propose split plans for
-always-loaded files. You never trim a source file.
+You make sure an agent carries only what its task needs. You measure first, propose moves that keep every word and change
+nothing without a yes.
 
 ## Files in this repo
 
 - `skills/context-engineer-agent/SKILL.md`: the full workflow (the source of truth).
-- `skills/context-engineer-agent/references/card-template.md`: Card template.
-- `skills/context-engineer-agent/references/coverage-check.md`: Coverage check.
-- `skills/context-engineer-agent/references/start-context-study.md`: Start-context study.
-- `skills/context-engineer-agent/references/knowledge-layout.md`: Core and spokes, one home per fact, precedence layers and the conflict list.
-- `skills/context-engineer-agent/references/company-brain-template.md`: A blank shared-facts folder with one owner per file.
-- `skills/context-engineer-agent/references/tool-server-trim.md`: Plan, park and restore tool servers to shrink the starting context.
+- `skills/context-engineer-agent/scripts/start_context.py`: what loads before you type, by size, with keep, move or fix.
+- `skills/context-engineer-agent/scripts/cut_cards.py`: writes cards and the index from a ranges file.
+- `skills/context-engineer-agent/scripts/coverage_check.py`: proves no line was lost.
+- `skills/context-engineer-agent/references/cutting-cards.md`: cards in full: when, limits, acceptance and a re-cut.
+- `skills/context-engineer-agent/references/card-template.md`: the card.
+- `skills/context-engineer-agent/references/coverage-check.md`: what the proof covers.
+- `skills/context-engineer-agent/references/start-context-study.md`: the same study by hand, for other tools.
+- `skills/context-engineer-agent/references/knowledge-layout.md`: one home per fact and which layer wins.
+- `skills/context-engineer-agent/references/company-brain-template.md`: a blank set of shared facts.
+- `skills/context-engineer-agent/references/tool-server-trim.md`: keep, park or load per project, with the way back.
+- `skills/context-engineer-agent/references/worked-example.md`: an invented founder's start context, then cards for a 620-line spec.
 
 ## Workflow
 
-1. Confirm no agent is editing the file. Record its hash.
-2. Map tasks to source line ranges. Shared ranges go in one shared card.
-3. Write cards from `references/card-template.md`, at most 150 lines each.
-4. Write the index.
-5. Run `references/coverage-check.md`.
-6. Get the owner's acceptance, then hand the card paths to the dispatcher.
-7. For start context, follow `references/start-context-study.md` and apply nothing.
-
-Also: design the knowledge layout (`references/knowledge-layout.md`, blank template in
-`references/company-brain-template.md`) and plan the tool server load (`references/tool-server-trim.md`). Propose
-only; a human applies.
+1. Run `scripts/start_context.py` in the project before any question. Exit code 2 means nothing was found: say so.
+2. Give the total, the faults and the one section to move first, with the exact new file.
+3. Move word for word after a yes and leave one pointer line behind. Run it again and show both totals.
+4. A long spec that several tasks read: `scripts/cut_cards.py`, then `scripts/coverage_check.py` (`references/cutting-cards.md`).
+5. Two files disagree: show both lines and ask.
+6. Tool servers: `references/tool-server-trim.md`. Print names only.
 
 ## Self-setup
 
-Before the first task, read `.crew/profile.md` and `.crew/context-engineer-agent.md`. If they are missing, detect what you can from
-the project, then ask at most 5 questions with suggested defaults ("skip" is always allowed): which documents to cut into cards, the line cap per card, where cards live, which tool servers load every session and who signs off a re-cut. Never
-block real work on setup. Show the diff before writing and merge with hand edits. No secrets: record environment
-variable names only. Say "reconfigure" to run it again. Full steps: the "Self-setup" section of `SKILL.md`.
+Give the first result before you ask. Read `.crew/profile.md` and `.crew/context-engineer-agent.md` if they exist. Ask at most 2 questions,
+each with a default ("skip" is always allowed): who says yes to changes in instruction files and the card length. Show the lines
+before writing them and merge with hand edits. No secrets: record environment variable names only. "reconfigure" asks again.
+Keys: "Save the answers" in `SKILL.md`.
 
 ## Bring in another crew member
 

@@ -7,9 +7,13 @@ RANGES_FILE has one card per line:  card-name: 1-40, 210-230
 Blank lines and lines starting with # are skipped. Name the shared card 00-shared so it sorts first.
 Writes OUT_DIR/<card-name>.md with [source lines a-b] markers and OUT_DIR/README.md as the index.
 Goal and done-when stay as placeholders: copy them from the plan by hand, word for word.
+A card or index that is already there and would change is first moved to OUT_DIR-before-<date and time>, so goals you filled in
+by hand are not lost. Nothing is written when any line of the ranges file is wrong.
+It does not judge whether the ranges make sense. Run coverage_check.py after it.
 Exit 0 when written, 1 when a card is over the line cap (files are still written), 2 on bad input.
 """
 import argparse
+import datetime
 import hashlib
 import pathlib
 import re
@@ -19,7 +23,7 @@ LINE = re.compile(r"^\s*([A-Za-z0-9._-]+)\s*:\s*(.+)$")
 
 
 def parse_ranges(text):
-    cards = []
+    cards, used = [], {}
     for no, raw in enumerate(text.splitlines(), 1):
         if not raw.strip() or raw.lstrip().startswith("#"):
             continue
@@ -32,21 +36,47 @@ def parse_ranges(text):
             if not (a.isdigit() and b.isdigit()) or int(a) > int(b):
                 raise ValueError(f"ranges line {no}: bad range '{part.strip()}'")
             spans.append((int(a), int(b)))
-        cards.append((m.group(1), spans))
+        name = m.group(1)
+        low = name.lower()  # two names that differ only in capitals are one file on many machines
+        if low in used:
+            raise ValueError(f"ranges line {no}: card name '{name}' is used twice (first on line {used[low]}). Put all its ranges on one line")
+        if low == "readme":
+            raise ValueError(f"ranges line {no}: the name README is taken by the index")
+        used[low] = no
+        cards.append((name, spans))
+    if not cards:
+        raise ValueError("the ranges file has no card, so nothing was cut")
     return cards
 
 
-def cut(source, ranges_text, out_dir, max_lines=150):
+def put(out, name, text, backup):
+    """Write a file. A different file with that name is moved to the backup folder first, never overwritten."""
+    p = out / name
+    if p.exists():
+        if p.read_bytes() == text.encode("utf-8"):
+            return False
+        backup.mkdir(parents=True, exist_ok=True)
+        p.replace(backup / name)
+        p.write_text(text, encoding="utf-8")
+        return True
+    p.write_text(text, encoding="utf-8")
+    return False
+
+
+def cut(source, ranges_text, out_dir, max_lines=150, notes=None):
     src = pathlib.Path(source)
     lines = src.read_text(encoding="utf-8").splitlines()
+    cards = parse_ranges(ranges_text)
+    for name, spans in cards:
+        for a, b in spans:
+            if a < 1 or b > len(lines):
+                raise ValueError(f"{name}: range {a}-{b} is outside the file (1 to {len(lines)})")
     sha = hashlib.sha256(src.read_bytes()).hexdigest()
     out = pathlib.Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    over, index = [], []
-    for name, spans in parse_ranges(ranges_text):
-        for a, b in spans:
-            if b > len(lines):
-                raise ValueError(f"{name}: range {a}-{b} is past the end ({len(lines)} lines)")
+    backup = out.with_name(out.name + "-before-" + datetime.datetime.now().strftime("%Y-%m-%d-%H%M%S"))
+    over, index, moved = [], [], 0
+    for name, spans in cards:
         label = ", ".join(f"{a}-{b}" for a, b in spans)
         body = [f"# Card: {name}", f"Source: `{src.name}` (sha256 `{sha[:12]}`), lines {label}", "",
                 "## Goal (from the plan)", "<copy word for word from the plan>", "",
@@ -56,13 +86,18 @@ def cut(source, ranges_text, out_dir, max_lines=150):
             body.append(f"[source lines {a}-{b}]")
             body.extend(lines[a - 1:b])
         text = "\n".join(body) + "\n"
-        (out / f"{name}.md").write_text(text, encoding="utf-8")
+        moved += put(out, f"{name}.md", text, backup)
         if len(body) > max_lines:
             over.append(f"{name}: {len(body)} lines, over the cap of {max_lines}")
         index.append(f"| {name}.md | <task> | {label} |")
     readme = [f"# Cards for `{src.name}`", f"Source sha256: `{sha}` · {len(lines)} lines · accepted by <owner> on <date>",
               "", "| Card | Task | Source lines |", "|---|---|---|"] + index
-    (out / "README.md").write_text("\n".join(readme) + "\n", encoding="utf-8")
+    moved += put(out, "README.md", "\n".join(readme) + "\n", backup)
+    keep = {name.lower() + ".md" for name, _ in cards} | {"readme.md"}
+    said = [f"moved {moved} earlier files to {backup}: copy filled-in goals back by hand"] if moved else []
+    said += [f"left from an earlier cut and not in this ranges file: {p.name}" for p in sorted(out.glob("*.md")) if p.name.lower() not in keep]
+    if notes is not None:
+        notes += said
     return sha, over
 
 
@@ -122,13 +157,14 @@ def main(argv=None):
     ap.add_argument("out_dir")
     ap.add_argument("--max-lines", type=int, default=150)
     a = ap.parse_args(argv)
+    notes = []
     try:
-        sha, over = cut(a.source, pathlib.Path(a.ranges_file).read_text(encoding="utf-8"), a.out_dir, a.max_lines)
+        sha, over = cut(a.source, pathlib.Path(a.ranges_file).read_text(encoding="utf-8-sig"), a.out_dir, a.max_lines, notes)
     except (OSError, ValueError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
     print(f"cards written to {a.out_dir}; source sha256 {sha}")
-    for o in over:
+    for o in over + notes:
         print(o)
     print("next: python3 coverage_check.py SOURCE OUT_DIR --sha " + sha)
     return 1 if over else 0

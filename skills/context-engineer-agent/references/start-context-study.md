@@ -2,6 +2,8 @@
 
 Goal: know what every agent carries before it reads its first task file, and shrink it without losing a word.
 
+For Claude Code, `scripts/start_context.py` does steps 2 to 5. Use this page for other tools.
+
 ## Steps
 1. Pick one agent role.
 2. List every file loaded automatically for that role: global instructions, project instructions, rule folders,

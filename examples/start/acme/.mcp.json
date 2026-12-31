@@ -1,0 +1,1 @@
+{"mcpServers": {"tracker": {"command": "tracker-mcp"}, "design": {"command": "design-mcp", "alwaysLoad": true}}}

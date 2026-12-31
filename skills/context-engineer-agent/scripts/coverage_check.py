@@ -19,6 +19,10 @@ MARK = re.compile(r"^\[source lines (\d+)-(\d+)\]$", re.M)
 def check(source, cards_dir, sha=None, max_lines=150):
     src, cards = pathlib.Path(source), pathlib.Path(cards_dir)
     lines = src.read_text(encoding="utf-8").splitlines()
+    if not any(line.strip() for line in lines):
+        raise ValueError(f"{src.name} has no text, so there is nothing to check")
+    if not cards.is_dir() or not [c for c in cards.glob("*.md") if c.name != "README.md"]:
+        raise ValueError(f"no card found in {cards}")
     covered, problems = set(), []
     if sha and hashlib.sha256(src.read_bytes()).hexdigest() != sha:
         problems.append("source changed since the cut (hash differs)")
@@ -102,7 +106,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     try:
         problems, n = check(a.source, a.cards_dir, a.sha, a.max_lines)
-    except OSError as e:
+    except (OSError, ValueError) as e:
         print(f"error: {e}", file=sys.stderr)
         return 2
     print("\n".join(problems) or f"OK: {n} lines covered" + (", hash unchanged" if a.sha else ""))

@@ -11,7 +11,7 @@
 
 Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.4.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/context-engineer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.5.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/context-engineer-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
 <h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">The whole AI crew</a></h3>
 
@@ -22,6 +22,24 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 **Context Engineer Agent** is a free, open-source AI agent skill. It cuts long files into verbatim task cards with a coverage check and plans splits of always-loaded agent context. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
+
+**What does my agent load before I type a word?** One command in your project:
+
+```text
+$ python3 scripts/start_context.py
+BEFORE YOU TYPE: about 4,496 tokens of your own text, in 4 places. Every call carries it again.
+  tokens  lines  decision  what
+   4,011    218  move      ./CLAUDE.md [project]
+                   2,409 tokens in "Database changes"
+                   1,333 tokens in "Support replies"
+FIX FIRST
+1. ./CLAUDE.md imports @docs/api-rules.md, which does not exist
+2. ./AGENTS.md does not load, because a CLAUDE.md exists. ...
+3. 2 identical lines in ./CLAUDE.md and ~settings/CLAUDE.md: keep them in one place
+```
+
+Shortened, from the invented project in `examples/start`. It follows Claude Code's own loading rules, reads only and changes
+nothing. It cannot see built-in instructions, plugins or servers connected on the web: `/context` shows the real total.
 
 <h3>Every card is a verbatim quote</h3>
 
@@ -52,25 +70,16 @@ Every non-blank source line must sit in a card and no card may be over the line 
 <details>
 <summary><b>Everything it does, in full</b></summary>
 
-The skill turns your coding agent into a context engineer for multi-agent work. It:
+The skill makes sure your agent carries only what its task needs. It:
 
-1. Cuts long plans, specs and instruction files into task cards of at most 150 lines that quote the source verbatim.
-2. Writes an index and proves coverage with a script: every line in a card, the source hash unchanged.
-3. Gets the file owner's acceptance before any agent uses the cards.
-4. Studies what fills each agent's starting context and proposes split plans that keep every word.
-5. Measures tokens per task before and after, so the saving is shown, not assumed.
-6. Re-cuts only the touched cards when the source changes, and says when not to split at all.
-7. Proposes test-command templates that cut repeated work.
-8. Designs the knowledge layout: one small core, task spokes, one home per fact, a precedence order and a conflict
-   list that owners decide. Ships a blank shared-facts template.
-9. Plans which tool servers to keep, park or load per project, with restore steps, to shrink the starting context.
-
-Two standard-library scripts ship with it: `cut_cards.py` writes cards from a ranges file and `coverage_check.py`
-proves every line is in a card, quoted verbatim, under the line cap. The caps (150 lines a card, 40 tool calls) are
-defaults you can change.
-
-The references folder holds the card template, how to run both scripts, the start-context study method, the knowledge
-layout, the blank shared-facts template, the tool server trim and a worked example.
+1. **Lists everything that loads before you type**, by size, with keep, move or fix for each (`scripts/start_context.py`).
+2. **Finds silent faults**: memory notes past the loading limit, broken imports, an `AGENTS.md` that never loads, skill
+   descriptions that are dropped and repeated lines.
+3. Says where each section goes: a rule for one kind of file, a skill or a card. Every word is kept.
+4. Cuts long specs into task cards of at most 150 lines that quote the source verbatim (`scripts/cut_cards.py`).
+5. Proves with a script that every line is in a card and nothing changed (`scripts/coverage_check.py`).
+6. Designs where each fact lives, with one home per fact. Conflicts are listed for you to decide.
+7. Plans which tool servers to keep, park or load per project, with the way back.
 
 </details>
 
@@ -120,30 +129,28 @@ Setup lines for other clients are in the [MCP server README](https://github.com/
 
 ## First run
 
-On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/context-engineer-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It measures what loads in every session and lists large source documents, then asks which ones to cut into cards. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
-variable names.
+You get the list and the faults first, before any question. Then the skill reads `.crew/profile.md` (shared by every crew member) and
+`.crew/context-engineer-agent.md` if they exist and asks at most 2 short questions with defaults: who says yes to changes in instruction
+files and the card length. Skip any question, or say "reconfigure" later. No secrets are stored, only environment variable
+names.
 
 ## How it works
 
-1. The skill is one folder: `skills/context-engineer-agent/SKILL.md` plus 7 reference files that load only when a step needs them and 2 standard-library scripts.
+1. The skill is one folder: `skills/context-engineer-agent/SKILL.md` plus 8 reference files that load only when a step needs them and 2 standard-library scripts.
 2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
 3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown plus two small Python scripts: no binary, no background process and no account.
+4. The skill is Markdown and three small Python scripts (standard library, no network): no binary, no background process and no account.
 
 ## Rules it follows
 
 From `SKILL.md`, word for word:
 
-- **Keep the source whole.** Never shorten, reword or delete a source file. A card quotes it. If a file is too
-  big, split it into parts that together hold every word.
-- Never change a decision or drop a requirement, test step or review in a card.
-- Never write cards for a file another agent is editing right now.
-- Never edit always-loaded instruction files yourself. Propose a split plan; a human applies it.
-- Never put a card set into use before the file's owner accepts it.
-- Print sizes and line counts, never file text, in studies.
-- Never invent facts, numbers or quotes.
+- **Keep every word.** Move or quote, never shorten or reword. Too long means split.
+- Never edit an instruction file without a yes to the exact change.
+- Never drop a requirement, a test step or a review.
+- Never print the settings of a tool server, only its name.
+- Two files disagree: show both lines and ask. Never pick a winner.
+- Never invent a number. Tokens are estimated at 4 characters each. `/context` in a session shows the real total.
 
 </details>
 
@@ -154,22 +161,20 @@ From `SKILL.md`, word for word:
 
 The skill loads when a request looks like one of these:
 
-- "Cut cards for this 900-line spec. Three agents each need a different part of it."
-- "This spec is read whole by four agent runs a week. Split it."
-- "What makes up the context our agents start with?"
-- "Propose a test-command template so builders stop running the whole suite."
-- "Our CLAUDE.md is too long. Split it without losing a word."
-- "The prompt is too big for the context window."
+- "What does my agent load before I type?"
+- "Our CLAUDE.md is too long."
+- "Claude forgets rules that are in my memory file. Why?"
+- "AGENTS.md is ignored. Why?"
+- "This spec is read whole by four agent runs. Split it."
+- "Trim the tool servers nobody uses."
 
 ## Example prompts
 
 ```text
-Cut task cards from docs/plan.md for the five builder tasks listed in docs/PLAN-tasks.md.
-Study what our agents load before their first task and propose a split plan that keeps every word.
-Write a test-command template so builders run only the tests for files they touched.
-Our AGENTS.md is 900 lines. Propose a split plan and show the tokens saved per task.
-Our agents load 25 tool servers at start. Plan which to keep, park or load per project, with restore steps.
-Design a core and spoke layout for our rules so every fact has one home, and list the conflicts for owners.
+Show me what loads at the start of this project and what to fix first.
+Move the database section out of CLAUDE.md word for word and show both totals.
+Cut cards for docs/billing-spec.md. Three tasks need different parts of it.
+Two files say different things about refunds. Find every such pair and ask me.
 ```
 
 </details>
@@ -294,6 +299,8 @@ Installer commands change between versions. If one fails, check it against your 
 ```text
 skills/context-engineer-agent/SKILL.md          the workflow (Agent Skills format)
 skills/context-engineer-agent/references/playbooks, templates and checklists
+skills/context-engineer-agent/scripts/   the scripts the skill runs
+tests/                            plain-assert tests (python3 tests/run_all.py)
 AGENTS.md                         the same workflow for other agents
 tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/plugin.json        plugin manifest
@@ -312,6 +319,7 @@ CITATION.cff                      how to cite this repo
 export CHECK_BANNED_WORDS=path/to/banned-words.txt   # your own private list, one word per line, never committed
 python3 tools/check_repo.py --generic   # --generic: the video-study checks (post ids, view counts, captions) are off
 gitleaks detect --source .
+python3 tests/run_all.py   # the tests: standard library only, no network
 pip install skills-ref && agentskills validate skills/context-engineer-agent   # the skills-ref package installs agentskills
 ```
 

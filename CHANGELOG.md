@@ -2,6 +2,19 @@
 
 All notable changes to Context engineer are listed here. Versions follow semantic versioning.
 
+## v0.5.0
+
+- New: `scripts/start_context.py` lists what Claude Code loads before you type, by size, with keep, move or fix for each. It finds
+  memory notes past the loading limit, broken imports, an `AGENTS.md` that never loads, dropped skill descriptions and repeated
+  lines. Tests and an invented project included.
+- Changed: that study is now the first thing the agent does. Card cutting moved to `references/cutting-cards.md`.
+- Fixed: a card name used on two lines of the ranges file let the second card overwrite the first and still ended as fine. It is
+  an error now and nothing is written.
+- Fixed: cutting again overwrote goals you had filled in by hand. Changed cards are moved to a dated folder first.
+- Fixed: a wrong range left half of the cards written. All ranges are checked before anything is written.
+- Fixed: `coverage_check.py` said "OK: 0 lines covered" for an empty source, and an empty ranges file "cut" no card and ended as
+  fine. Both are errors now.
+
 ## v0.4.0
 
 - The worked example is corrected: what it says now follows from its own numbers and sources.

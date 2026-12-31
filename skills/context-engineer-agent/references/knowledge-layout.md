@@ -40,3 +40,15 @@ Every row stays open until the owner decides. The losing text then becomes a poi
 5. Hand the approved layout to the person or agent that moves text word for word.
 
 Who does what: you design. The librarian moves text without changing a word and proves nothing was lost.
+
+## The steps
+
+You design the layout. Context Librarian Agent carries out the word-for-word
+splits and moves old rules to an archive.
+
+1. List where facts and rules live today and how often each file loads.
+2. Draw one small core that always loads and the spokes that load per task.
+3. Give every fact one home. Every other mention becomes a pointer.
+4. Write the order of precedence between layers, so an agent knows which wins.
+5. List every conflict you found. Never pick a winner yourself: send each to the fact's owner.
+6. For a team with no shared facts yet, start from `references/company-brain-template.md`.

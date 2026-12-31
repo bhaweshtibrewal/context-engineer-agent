@@ -1,0 +1,218 @@
+# Acme Forms
+
+See @docs/house-style.md and @docs/api-rules.md for details.
+
+- Never push to the main branch without a passing test run.
+- Prices are stored in cents, never as a decimal number.
+
+## Database changes
+
+- Migration step 1: keep it short, check it twice and write down what changed.
+- Migration step 2: keep it short, check it twice and write down what changed.
+- Migration step 3: keep it short, check it twice and write down what changed.
+- Migration step 4: keep it short, check it twice and write down what changed.
+- Migration step 5: keep it short, check it twice and write down what changed.
+- Migration step 6: keep it short, check it twice and write down what changed.
+- Migration step 7: keep it short, check it twice and write down what changed.
+- Migration step 8: keep it short, check it twice and write down what changed.
+- Migration step 9: keep it short, check it twice and write down what changed.
+- Migration step 10: keep it short, check it twice and write down what changed.
+- Migration step 11: keep it short, check it twice and write down what changed.
+- Migration step 12: keep it short, check it twice and write down what changed.
+- Migration step 13: keep it short, check it twice and write down what changed.
+- Migration step 14: keep it short, check it twice and write down what changed.
+- Migration step 15: keep it short, check it twice and write down what changed.
+- Migration step 16: keep it short, check it twice and write down what changed.
+- Migration step 17: keep it short, check it twice and write down what changed.
+- Migration step 18: keep it short, check it twice and write down what changed.
+- Migration step 19: keep it short, check it twice and write down what changed.
+- Migration step 20: keep it short, check it twice and write down what changed.
+- Migration step 21: keep it short, check it twice and write down what changed.
+- Migration step 22: keep it short, check it twice and write down what changed.
+- Migration step 23: keep it short, check it twice and write down what changed.
+- Migration step 24: keep it short, check it twice and write down what changed.
+- Migration step 25: keep it short, check it twice and write down what changed.
+- Migration step 26: keep it short, check it twice and write down what changed.
+- Migration step 27: keep it short, check it twice and write down what changed.
+- Migration step 28: keep it short, check it twice and write down what changed.
+- Migration step 29: keep it short, check it twice and write down what changed.
+- Migration step 30: keep it short, check it twice and write down what changed.
+- Migration step 31: keep it short, check it twice and write down what changed.
+- Migration step 32: keep it short, check it twice and write down what changed.
+- Migration step 33: keep it short, check it twice and write down what changed.
+- Migration step 34: keep it short, check it twice and write down what changed.
+- Migration step 35: keep it short, check it twice and write down what changed.
+- Migration step 36: keep it short, check it twice and write down what changed.
+- Migration step 37: keep it short, check it twice and write down what changed.
+- Migration step 38: keep it short, check it twice and write down what changed.
+- Migration step 39: keep it short, check it twice and write down what changed.
+- Migration step 40: keep it short, check it twice and write down what changed.
+- Migration step 41: keep it short, check it twice and write down what changed.
+- Migration step 42: keep it short, check it twice and write down what changed.
+- Migration step 43: keep it short, check it twice and write down what changed.
+- Migration step 44: keep it short, check it twice and write down what changed.
+- Migration step 45: keep it short, check it twice and write down what changed.
+- Migration step 46: keep it short, check it twice and write down what changed.
+- Migration step 47: keep it short, check it twice and write down what changed.
+- Migration step 48: keep it short, check it twice and write down what changed.
+- Migration step 49: keep it short, check it twice and write down what changed.
+- Migration step 50: keep it short, check it twice and write down what changed.
+- Migration step 51: keep it short, check it twice and write down what changed.
+- Migration step 52: keep it short, check it twice and write down what changed.
+- Migration step 53: keep it short, check it twice and write down what changed.
+- Migration step 54: keep it short, check it twice and write down what changed.
+- Migration step 55: keep it short, check it twice and write down what changed.
+- Migration step 56: keep it short, check it twice and write down what changed.
+- Migration step 57: keep it short, check it twice and write down what changed.
+- Migration step 58: keep it short, check it twice and write down what changed.
+- Migration step 59: keep it short, check it twice and write down what changed.
+- Migration step 60: keep it short, check it twice and write down what changed.
+- Migration step 61: keep it short, check it twice and write down what changed.
+- Migration step 62: keep it short, check it twice and write down what changed.
+- Migration step 63: keep it short, check it twice and write down what changed.
+- Migration step 64: keep it short, check it twice and write down what changed.
+- Migration step 65: keep it short, check it twice and write down what changed.
+- Migration step 66: keep it short, check it twice and write down what changed.
+- Migration step 67: keep it short, check it twice and write down what changed.
+- Migration step 68: keep it short, check it twice and write down what changed.
+- Migration step 69: keep it short, check it twice and write down what changed.
+- Migration step 70: keep it short, check it twice and write down what changed.
+- Migration step 71: keep it short, check it twice and write down what changed.
+- Migration step 72: keep it short, check it twice and write down what changed.
+- Migration step 73: keep it short, check it twice and write down what changed.
+- Migration step 74: keep it short, check it twice and write down what changed.
+- Migration step 75: keep it short, check it twice and write down what changed.
+- Migration step 76: keep it short, check it twice and write down what changed.
+- Migration step 77: keep it short, check it twice and write down what changed.
+- Migration step 78: keep it short, check it twice and write down what changed.
+- Migration step 79: keep it short, check it twice and write down what changed.
+- Migration step 80: keep it short, check it twice and write down what changed.
+- Migration step 81: keep it short, check it twice and write down what changed.
+- Migration step 82: keep it short, check it twice and write down what changed.
+- Migration step 83: keep it short, check it twice and write down what changed.
+- Migration step 84: keep it short, check it twice and write down what changed.
+- Migration step 85: keep it short, check it twice and write down what changed.
+- Migration step 86: keep it short, check it twice and write down what changed.
+- Migration step 87: keep it short, check it twice and write down what changed.
+- Migration step 88: keep it short, check it twice and write down what changed.
+- Migration step 89: keep it short, check it twice and write down what changed.
+- Migration step 90: keep it short, check it twice and write down what changed.
+- Migration step 91: keep it short, check it twice and write down what changed.
+- Migration step 92: keep it short, check it twice and write down what changed.
+- Migration step 93: keep it short, check it twice and write down what changed.
+- Migration step 94: keep it short, check it twice and write down what changed.
+- Migration step 95: keep it short, check it twice and write down what changed.
+- Migration step 96: keep it short, check it twice and write down what changed.
+- Migration step 97: keep it short, check it twice and write down what changed.
+- Migration step 98: keep it short, check it twice and write down what changed.
+- Migration step 99: keep it short, check it twice and write down what changed.
+- Migration step 100: keep it short, check it twice and write down what changed.
+- Migration step 101: keep it short, check it twice and write down what changed.
+- Migration step 102: keep it short, check it twice and write down what changed.
+- Migration step 103: keep it short, check it twice and write down what changed.
+- Migration step 104: keep it short, check it twice and write down what changed.
+- Migration step 105: keep it short, check it twice and write down what changed.
+- Migration step 106: keep it short, check it twice and write down what changed.
+- Migration step 107: keep it short, check it twice and write down what changed.
+- Migration step 108: keep it short, check it twice and write down what changed.
+- Migration step 109: keep it short, check it twice and write down what changed.
+- Migration step 110: keep it short, check it twice and write down what changed.
+- Migration step 111: keep it short, check it twice and write down what changed.
+- Migration step 112: keep it short, check it twice and write down what changed.
+- Migration step 113: keep it short, check it twice and write down what changed.
+- Migration step 114: keep it short, check it twice and write down what changed.
+- Migration step 115: keep it short, check it twice and write down what changed.
+- Migration step 116: keep it short, check it twice and write down what changed.
+- Migration step 117: keep it short, check it twice and write down what changed.
+- Migration step 118: keep it short, check it twice and write down what changed.
+- Migration step 119: keep it short, check it twice and write down what changed.
+- Migration step 120: keep it short, check it twice and write down what changed.
+
+## Support replies
+
+- Reply rule 1: keep it short, check it twice and write down what changed.
+- Reply rule 2: keep it short, check it twice and write down what changed.
+- Reply rule 3: keep it short, check it twice and write down what changed.
+- Reply rule 4: keep it short, check it twice and write down what changed.
+- Reply rule 5: keep it short, check it twice and write down what changed.
+- Reply rule 6: keep it short, check it twice and write down what changed.
+- Reply rule 7: keep it short, check it twice and write down what changed.
+- Reply rule 8: keep it short, check it twice and write down what changed.
+- Reply rule 9: keep it short, check it twice and write down what changed.
+- Reply rule 10: keep it short, check it twice and write down what changed.
+- Reply rule 11: keep it short, check it twice and write down what changed.
+- Reply rule 12: keep it short, check it twice and write down what changed.
+- Reply rule 13: keep it short, check it twice and write down what changed.
+- Reply rule 14: keep it short, check it twice and write down what changed.
+- Reply rule 15: keep it short, check it twice and write down what changed.
+- Reply rule 16: keep it short, check it twice and write down what changed.
+- Reply rule 17: keep it short, check it twice and write down what changed.
+- Reply rule 18: keep it short, check it twice and write down what changed.
+- Reply rule 19: keep it short, check it twice and write down what changed.
+- Reply rule 20: keep it short, check it twice and write down what changed.
+- Reply rule 21: keep it short, check it twice and write down what changed.
+- Reply rule 22: keep it short, check it twice and write down what changed.
+- Reply rule 23: keep it short, check it twice and write down what changed.
+- Reply rule 24: keep it short, check it twice and write down what changed.
+- Reply rule 25: keep it short, check it twice and write down what changed.
+- Reply rule 26: keep it short, check it twice and write down what changed.
+- Reply rule 27: keep it short, check it twice and write down what changed.
+- Reply rule 28: keep it short, check it twice and write down what changed.
+- Reply rule 29: keep it short, check it twice and write down what changed.
+- Reply rule 30: keep it short, check it twice and write down what changed.
+- Reply rule 31: keep it short, check it twice and write down what changed.
+- Reply rule 32: keep it short, check it twice and write down what changed.
+- Reply rule 33: keep it short, check it twice and write down what changed.
+- Reply rule 34: keep it short, check it twice and write down what changed.
+- Reply rule 35: keep it short, check it twice and write down what changed.
+- Reply rule 36: keep it short, check it twice and write down what changed.
+- Reply rule 37: keep it short, check it twice and write down what changed.
+- Reply rule 38: keep it short, check it twice and write down what changed.
+- Reply rule 39: keep it short, check it twice and write down what changed.
+- Reply rule 40: keep it short, check it twice and write down what changed.
+- Reply rule 41: keep it short, check it twice and write down what changed.
+- Reply rule 42: keep it short, check it twice and write down what changed.
+- Reply rule 43: keep it short, check it twice and write down what changed.
+- Reply rule 44: keep it short, check it twice and write down what changed.
+- Reply rule 45: keep it short, check it twice and write down what changed.
+- Reply rule 46: keep it short, check it twice and write down what changed.
+- Reply rule 47: keep it short, check it twice and write down what changed.
+- Reply rule 48: keep it short, check it twice and write down what changed.
+- Reply rule 49: keep it short, check it twice and write down what changed.
+- Reply rule 50: keep it short, check it twice and write down what changed.
+- Reply rule 51: keep it short, check it twice and write down what changed.
+- Reply rule 52: keep it short, check it twice and write down what changed.
+- Reply rule 53: keep it short, check it twice and write down what changed.
+- Reply rule 54: keep it short, check it twice and write down what changed.
+- Reply rule 55: keep it short, check it twice and write down what changed.
+- Reply rule 56: keep it short, check it twice and write down what changed.
+- Reply rule 57: keep it short, check it twice and write down what changed.
+- Reply rule 58: keep it short, check it twice and write down what changed.
+- Reply rule 59: keep it short, check it twice and write down what changed.
+- Reply rule 60: keep it short, check it twice and write down what changed.
+- Reply rule 61: keep it short, check it twice and write down what changed.
+- Reply rule 62: keep it short, check it twice and write down what changed.
+- Reply rule 63: keep it short, check it twice and write down what changed.
+- Reply rule 64: keep it short, check it twice and write down what changed.
+- Reply rule 65: keep it short, check it twice and write down what changed.
+- Reply rule 66: keep it short, check it twice and write down what changed.
+- Reply rule 67: keep it short, check it twice and write down what changed.
+- Reply rule 68: keep it short, check it twice and write down what changed.
+- Reply rule 69: keep it short, check it twice and write down what changed.
+- Reply rule 70: keep it short, check it twice and write down what changed.
+
+## Commands
+
+- Command 1: keep it short, check it twice and write down what changed.
+- Command 2: keep it short, check it twice and write down what changed.
+- Command 3: keep it short, check it twice and write down what changed.
+- Command 4: keep it short, check it twice and write down what changed.
+- Command 5: keep it short, check it twice and write down what changed.
+- Command 6: keep it short, check it twice and write down what changed.
+- Command 7: keep it short, check it twice and write down what changed.
+- Command 8: keep it short, check it twice and write down what changed.
+- Command 9: keep it short, check it twice and write down what changed.
+- Command 10: keep it short, check it twice and write down what changed.
+- Command 11: keep it short, check it twice and write down what changed.
+- Command 12: keep it short, check it twice and write down what changed.
+

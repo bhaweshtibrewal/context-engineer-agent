@@ -1,9 +1,11 @@
 # Trimming the tool server load
 
-Each connected tool server sends its tool list into every session's starting context. Servers nobody uses still cost
-tokens on every run, and a server that fails to start slows every session.
+A connected tool server adds text to the start of every session. How much depends on the tool. In Claude Code only tool names and
+server instructions load at the start and the full definitions follow when a tool is used, unless the server is set to
+`alwaysLoad` or tool search is off (https://code.claude.com/docs/en/mcp, read 31 Dec 2026). Other tools may load every definition.
+A server that fails to start slows every session either way.
 
-No script ships for this. The agent runs the steps itself and shows the plan before any change.
+`scripts/start_context.py` lists the servers by name. The agent runs the other steps itself and shows the plan before any change.
 
 ## Plan
 
