@@ -2,6 +2,12 @@
 
 All notable changes to Context engineer are listed here. Versions follow semantic versioning.
 
+## v0.5.3
+
+- The page has a new title: "Context Engineer: give your coding agent only what it needs to know". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.5.2
 
 - Fixed: the crew's hub refused v0.5.1, because `SKILL.md` showed an empty HTML comment. The same advice stands there in words now.

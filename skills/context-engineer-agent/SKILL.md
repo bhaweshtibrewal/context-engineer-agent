@@ -7,7 +7,7 @@ metadata:
   source: "https://github.com/bhaweshtibrewal/context-engineer-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.5.2"
+  version: "0.5.3"
 ---
 
 # Context Engineer Agent
