@@ -19,27 +19,9 @@ Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
 </div>
 
-**Context Engineer Agent** is a free, open-source AI agent skill. It cuts long files into verbatim task cards with a coverage check and plans splits of always-loaded agent context. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
+**Context Engineer Agent** is a free, open-source AI agent skill. It shows what your coding agent loads before you type, with keep, move or fix for each file. It also cuts long specs into task cards that quote the source line for line. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
 ## What it does
-
-**What does my agent load before I type a word?** One command in your project:
-
-```text
-$ python3 scripts/start_context.py
-BEFORE YOU TYPE: about 4,496 tokens of your own text, in 4 places. Every call carries it again.
-  tokens  lines  decision  what
-   4,011    218  move      ./CLAUDE.md [project]
-                   2,409 tokens in "Database changes"
-                   1,333 tokens in "Support replies"
-FIX FIRST
-1. ./CLAUDE.md imports @docs/api-rules.md, which does not exist
-2. ./AGENTS.md does not load, because a CLAUDE.md exists. ...
-3. 2 identical lines in ./CLAUDE.md and ~settings/CLAUDE.md: keep them in one place
-```
-
-Shortened, from the invented project in `examples/start`. It follows Claude Code's own loading rules, reads only and changes
-nothing. It cannot see built-in instructions, plugins or servers connected on the web: `/context` shows the real total.
 
 <h3>Every card is a verbatim quote</h3>
 
@@ -99,6 +81,11 @@ python3 ../skills/context-engineer-agent/scripts/coverage_check.py SPEC.md cards
 ```
 
 </details>
+
+## What the script does not do
+
+`start_context.py` follows Claude Code's own loading rules, reads only and changes nothing. It cannot see built-in instructions,
+plugins or servers connected on the web: `/context` shows the real total. Tokens are estimated at 4 characters each.
 
 ## Quick install
 
