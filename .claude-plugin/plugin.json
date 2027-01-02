@@ -1,7 +1,7 @@
 {
   "name": "context-engineer-agent",
   "description": "Use when CLAUDE.md is too long and loads on every task, when you want to know what your agent loads before you type, when a prompt is too big for the context window or a spec of hundreds of lines is read whole by several agent runs. A script lists everything that loads at the start by size with keep, move or fix for each and finds notes past the loading limit, broken imports and repeated lines. Also cuts a spec into small task cards that quote the source line for line and proves with a script that no line was lost, designs where each fact lives and which layer wins and trims the tool servers loaded at start. Not for splitting one memory file into a short loader plus parts (use context-librarian-agent) or for rewording rules that cause mistakes (use ai-performance-coach-agent).",
-  "version": "0.5.3",
+  "version": "0.5.4",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
@@ -15,7 +15,6 @@
     "context engineering",
     "context window",
     "prompt engineering",
-    "claude md",
     "llm context",
     "task cards",
     "agent instructions",
@@ -25,10 +24,6 @@
     "ai agent",
     "ai agents",
     "agent skills",
-    "claude code",
-    "claude code skill",
-    "claude code plugin",
-    "claude skills",
     "agents md",
     "open source"
   ]
