@@ -22,6 +22,11 @@ import sys
 LINE = re.compile(r"^\s*([A-Za-z0-9._-]+)\s*:\s*(.+)$")
 
 
+def split_lines(text):
+    """Lines as an editor numbers them. splitlines() would also break at a form feed or a U+2028 inside a line."""
+    return text[:-1].split("\n") if text.endswith("\n") else text.split("\n")
+
+
 def parse_ranges(text):
     cards, used = [], {}
     for no, raw in enumerate(text.splitlines(), 1):
@@ -66,7 +71,7 @@ def put(out, name, text, backup):
 
 def cut(source, ranges_text, out_dir, max_lines=150, notes=None):
     src = pathlib.Path(source)
-    lines = src.read_text(encoding="utf-8").splitlines()
+    lines = split_lines(src.read_text(encoding="utf-8"))
     cards = parse_ranges(ranges_text)
     for name, spans in cards:
         for a, b in spans:
@@ -75,7 +80,8 @@ def cut(source, ranges_text, out_dir, max_lines=150, notes=None):
     sha = hashlib.sha256(src.read_bytes()).hexdigest()
     out = pathlib.Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
-    backup = out.with_name(out.name + "-before-" + datetime.datetime.now().strftime("%Y-%m-%d-%H%M%S"))
+    base = out if out.name else out.resolve()  # "." has no name of its own
+    backup = base.with_name(base.name + "-before-" + datetime.datetime.now().strftime("%Y-%m-%d-%H%M%S"))
     over, index, moved = [], [], 0
     for name, spans in cards:
         label = ", ".join(f"{a}-{b}" for a, b in spans)

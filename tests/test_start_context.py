@@ -1,6 +1,7 @@
 import contextlib
 import io
 import json
+import os
 import pathlib
 import shutil
 import sys
@@ -125,3 +126,69 @@ def test_coverage_of_nothing_is_not_ok():
     (d / "cards").mkdir()
     assert call(coverage_check, d / "s.md", d / "cards")[0] == 2
     assert call(coverage_check, d / "t.md", d / "cards")[0] == 2
+
+
+# Script sweep of 2 Jan 2027: each of these gave a wrong answer that looked right.
+def test_text_added_to_the_last_line_of_a_block_is_reported():
+    d = make(**{"s_DOT_md": "Keep logs.\nRetention: 30\n", "r_DOT_txt": "a: 1-2\n"})
+    call(cut_cards, d / "s.md", d / "r.txt", d / "cards")
+    card = d / "cards" / "a.md"
+    good = card.read_text()
+    assert call(coverage_check, d / "s.md", d / "cards")[0] == 0
+    card.write_text(good.replace("Retention: 30", "Retention: 300 days"))
+    code, out, _ = call(coverage_check, d / "s.md", d / "cards")
+    assert code == 1 and "lines 1-2 not quoted verbatim" in out, out
+    card.write_text(good.rstrip("\n"))
+    assert call(coverage_check, d / "s.md", d / "cards")[0] == 0
+    card.write_text(good + "[source lines 1-2]\nKeep no logs.\nRetention: 30\n")
+    assert call(coverage_check, d / "s.md", d / "cards")[0] == 1
+
+
+def test_line_numbers_are_those_of_an_editor():
+    d = make(**{"s_DOT_md": "one\ftwo still one\nsecond\nthird", "r_DOT_txt": "a: 2-2\n"})
+    call(cut_cards, d / "s.md", d / "r.txt", d / "cards")
+    assert (d / "cards" / "a.md").read_text(encoding="utf-8").endswith("[source lines 2-2]\nsecond\n")
+    (d / "r.txt").write_text("a: 1-3\n")
+    assert call(cut_cards, d / "s.md", d / "r.txt", d / "cards")[0] == 0
+    code, out, _ = call(coverage_check, d / "s.md", d / "cards")
+    assert code == 0 and "OK: 3 lines covered" in out, out
+
+
+def test_cards_can_go_into_the_current_folder():
+    d = make(**{"s_DOT_md": "one\n", "r_DOT_txt": "a: 1-1\n"})
+    (d / "here").mkdir()
+    old = os.getcwd()
+    os.chdir(d / "here")
+    try:
+        code, _, err = call(cut_cards, "../s.md", "../r.txt", ".")
+    finally:
+        os.chdir(old)
+    assert code == 0 and (d / "here" / "a.md").exists(), err
+
+
+def test_package_names_and_folders_are_no_broken_imports():
+    d = make(**{"app__src__ui__x_DOT_ts": "x", "app__CLAUDE_DOT_md":
+                "Use @tanstack/react-query and @/lib/button. Parts are in @src/ui and @./src.\n1. Run:\n   ```sh\n   cat @gone/a.md\n   ```\n"})
+    assert json.loads(study(d, "--json")[1])["fix"] == []
+    (d / "app" / "CLAUDE.md").write_text("```one line``` and\n@docs/gone.md @src/gone @./rules @gone.md @~/no-such/rules\n```\nx\n```\n")
+    fix = json.loads(study(d, "--json")[1])["fix"]
+    assert len(fix) == 5 and all("does not exist" in f for f in fix), fix
+
+
+def test_a_description_with_an_empty_line_counts_in_full():
+    d = make(**{"home__skills__z__SKILL_DOT_md": "---\nname: z\ndescription: |\n  First.\n\n  " + "word " * 400 + "\nlicense: x\n---\n"})
+    assert S.field("description: a\n\nname: b", "description") == "a"
+    assert "longer than 1,536 characters" in study(d)[1]
+
+
+def test_two_parent_folders_keep_their_own_names():
+    line = "This long line stands in both of the parent files, word for word."
+    d = make(**{"CLAUDE_DOT_md": line, "app__CLAUDE_DOT_md": line, "app__in__CLAUDE_DOT_md": "x", "app___DOT_claude__CLAUDE_DOT_md": "y"})
+    out = call(S, "--project", d / "app" / "in", "--home", d / "home")[1]
+    assert "1 identical line in ../../CLAUDE.md and ../CLAUDE.md" in out and "../.claude/CLAUDE.md [project]" in out, out
+
+
+def test_a_server_file_that_is_a_list_is_named():
+    d = make(**{"app___DOT_mcp_DOT_json": "[]", "app__CLAUDE_DOT_md": "x"})
+    code, out, _ = study(d)
+    assert code == 0 and "NOT READ: .mcp.json" in out

@@ -2,6 +2,19 @@
 
 All notable changes to Context engineer are listed here. Versions follow semantic versioning.
 
+## v0.5.5
+
+- Fixed: `coverage_check.py` said OK when text was added to the end of the last quoted line, so a card with "300 days" passed for
+  a source with "30". The last line must match to its end now. Each quote is checked at its own marker.
+- Fixed: both card scripts counted a form feed or another rare separator inside a line as a new line, so a card could quote the
+  wrong lines. Line numbers are now the ones your editor shows.
+- Fixed: `cut_cards.py` stopped with an unclear error when the cards folder was the folder you are in.
+- Fixed: `start_context.py` listed package names (`@scope/package`), code paths (`@/lib/button`) and existing folders as broken
+  imports. It also read imports inside an indented code block.
+- Fixed: a skill description with an empty line in it was counted only up to that line, so a text past the limit looked fine.
+- Fixed: two folders above the project had the same name in the list, so lines repeated in both files were not found.
+- Fixed: a `.mcp.json` that holds a list ended in a crash. It is named as not read now.
+
 ## v0.5.4
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.

@@ -9,7 +9,8 @@ move or fix for each and finds what a reader misses: notes past the loading limi
 two files, an AGENTS.md nobody loads.
 It prints file names, headings and counts. It never prints other text, and of a tool server only its name.
 Limits: tokens are estimated at 4 characters each. It cannot see the built-in instructions, plugins, servers you
-connected on the web or managed policies outside the usual folder. Run /context in a session for the real total.
+connected on the web or managed policies outside the usual folder. An @name without a
+file ending, in a folder that does not exist, is taken for a package name. Run /context in a session for the real total.
 Loading rules: https://code.claude.com/docs/en/memory, /skills and /mcp, read 31 Dec 2026.
 Exit codes: 0 printed, 2 nothing was found or an option is wrong. Python 3.9 or newer, standard library only.
 """
@@ -43,12 +44,12 @@ def front(text):
 
 def field(head, name):
     """A frontmatter value, also when it is folded over several lines."""
-    m = re.search(rf"^{name}:[ \t]*(.*(?:\n[ \t]+.*)*)", head, re.M)
+    m = re.search(rf"^{name}:[ \t]*(.*(?:\n[ \t]+.*|\n(?=\n))*)", head, re.M)
     return " ".join(re.sub(r"^[>|][+-]?", "", m[1].strip()).split()).strip("\"'") if m else ""
 
 
 def outside_code(text):
-    text = re.sub(r"^(```|~~~).*?^\1[^\n]*$", "", text, flags=re.S | re.M)
+    text = re.sub(r"^[ \t]*(`{3,}|~{3,})(?![`~])[^`\n]*\n.*?^[ \t]*\1[^\n]*$", "", text, flags=re.S | re.M)
     return re.sub(r"`[^`\n]*`", "", text)
 
 
@@ -69,7 +70,10 @@ class Study:
                 return mark + "/" + p.relative_to(base).as_posix()
             except ValueError:
                 continue
-        return "../" + p.name if p.parent in self.project.parents else p.name
+        for up, d in enumerate(self.project.parents, 1):
+            if p.parent in (d, d / ".claude"):
+                return "../" * up + p.relative_to(d).as_posix()
+        return p.name
 
     def read(self, p):
         try:
@@ -98,7 +102,10 @@ class Study:
                     self.add("import", target, depth + 1, self.short(p))
                 else:
                     self.fix.append(f"{self.short(p)} imports @{ref}, but imports stop after four hops: it never loads")
-            elif "/" in ref.strip("/") or re.search(r"\.(md|txt|json|ya?ml)$", ref):
+            elif target.exists():
+                continue  # a folder
+            elif (re.search(r"\.(md|txt|json|ya?ml)$", ref) or ref.startswith(("./", "../", "~/"))
+                  or "/" in ref.strip("/") and ref[0] != "/" and target.parent.is_dir()):  # not @scope/package, not @/alias
                 self.fix.append(f"{self.short(p)} imports @{ref}, which does not exist")
         return True
 
@@ -173,6 +180,8 @@ class Study:
                 continue
             try:
                 data = json.loads(self.read(p) or "{}")
+                if not isinstance(data, dict):
+                    raise ValueError
             except ValueError:
                 self.unread.append(p.name)
                 continue

@@ -16,9 +16,14 @@ import sys
 MARK = re.compile(r"^\[source lines (\d+)-(\d+)\]$", re.M)
 
 
+def split_lines(text):
+    """Lines as an editor numbers them. splitlines() would also break at a form feed or a U+2028 inside a line."""
+    return text[:-1].split("\n") if text.endswith("\n") else text.split("\n")
+
+
 def check(source, cards_dir, sha=None, max_lines=150):
     src, cards = pathlib.Path(source), pathlib.Path(cards_dir)
-    lines = src.read_text(encoding="utf-8").splitlines()
+    lines = split_lines(src.read_text(encoding="utf-8"))
     if not any(line.strip() for line in lines):
         raise ValueError(f"{src.name} has no text, so there is nothing to check")
     if not cards.is_dir() or not [c for c in cards.glob("*.md") if c.name != "README.md"]:
@@ -30,16 +35,17 @@ def check(source, cards_dir, sha=None, max_lines=150):
         if card.name == "README.md":
             continue
         text = card.read_text(encoding="utf-8")
-        n = len(text.splitlines())
+        n = len(split_lines(text))
         if n > max_lines:
             problems.append(f"{card.name}: {n} lines, over the cap of {max_lines}")
-        for a, b in MARK.findall(text):
-            a, b = int(a), int(b)
+        for m in MARK.finditer(text):
+            a, b = int(m[1]), int(m[2])
             if not 1 <= a <= b <= len(lines):
                 problems.append(f"{card.name}: range {a}-{b} is outside 1..{len(lines)}")
                 continue
-            block = "\n".join(lines[a - 1:b])
-            if f"[source lines {a}-{b}]\n{block}" not in text:
+            block = "\n" + "\n".join(lines[a - 1:b])
+            end = m.end() + len(block)  # the last line must end here too, or "300" would pass for "30"
+            if not text.startswith(block, m.end()) or text[end:end + 1] not in ("", "\n"):
                 problems.append(f"{card.name}: lines {a}-{b} not quoted verbatim")
             covered.update(range(a, b + 1))
     missing = [k for k in range(1, len(lines) + 1) if k not in covered and lines[k - 1].strip()]
